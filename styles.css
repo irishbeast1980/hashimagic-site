@@ -1,7 +1,7 @@
 :root{--primary:#0F766E;--primary-dk:#0b5d57;--bg:#F0FDF4;--surface:#ECFDF5;--text:#1F2937;--muted:#4B5563;--insight:#9B7FE8;--mint:#A7F3D0;--white:#fff;--r:20px;--shadow:0 10px 30px -12px rgba(15,118,110,.25)}
 *{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
 body{font-family:'Figtree',system-ui,sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:var(--primary)}img{max-width:100%;display:block}
+a{color:var(--primary)}img{max-width:100%;height:auto;display:block}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
 .notice{background:var(--primary);color:#fff;font-size:.88rem;text-align:center;padding:9px 16px}
 .notice strong{font-weight:700}
@@ -209,3 +209,6 @@ header .brand{font-size:clamp(1.1rem,calc((100vw - 214px) / 5.45),2.175rem)}
 html{scroll-behavior:auto}
 *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Performance: WebP picture wrappers must not change layout (staged 26 Dec 2026) */
+.phone picture,.install-step picture{display:contents}
