@@ -176,3 +176,36 @@ footer .brand{font-size:1.3rem;flex:0 1 auto;gap:10px}footer .brand img{width:64
 .mission-photo:nth-of-type(1){order:1}
 .mission-photo:nth-of-type(2){order:2}
 }
+
+/* Accessibility and mobile UX (staged 26 Dec 2026) */
+.skip-link{position:absolute;left:12px;top:-100px;z-index:100;background:var(--white);color:var(--primary-dk);font-weight:600;padding:12px 18px;border-radius:10px;border:2px solid var(--primary);text-decoration:none;box-shadow:var(--shadow)}
+.skip-link:focus{top:12px}
+main:focus{outline:none}
+:focus-visible{outline:3px solid var(--primary-dk);outline-offset:3px}
+footer :focus-visible{outline-color:var(--mint)}
+.site-nav{display:contents}
+.menu-btn{min-width:44px;min-height:44px;cursor:pointer}
+.flinks a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}
+.flinks{gap:4px 18px;margin-top:4px}
+.guide-back{display:inline-flex;align-items:center;min-height:44px}
+.guide-links a{display:inline-flex;align-items:center;min-height:44px}
+footer .brand{min-height:44px}
+/* Contrast: darker brand teal on mint backgrounds, 4.27:1 to 6.03:1 */
+.pill{color:var(--primary-dk)}
+.links a.on{color:var(--primary-dk)}
+.install-step .step-num{color:var(--primary-dk)}
+/* Keep the full Hashimagic wordmark visible on phones */
+@media(max-width:413px){
+header .brand{font-size:clamp(1.1rem,calc((100vw - 214px) / 5.45),2.175rem)}
+}
+/* Tablet widths: use the menu button so the wordmark is not cut off beside the full nav */
+@media(min-width:821px) and (max-width:1023px){
+.menu-btn{display:block}
+.links{display:none;position:absolute;top:128px;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 20px 18px;border-bottom:1px solid rgba(15,118,110,.12)}
+.links.open{display:flex}
+.links a{display:block;padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}

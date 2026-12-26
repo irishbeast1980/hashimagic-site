@@ -2,11 +2,12 @@
 <title>Become a tester: Hashimagic</title><meta name="description" content="Sign up to help test Hashimagic. Tell us your name, email and how much time you could give."><meta name="theme-color" content="#0F766E">
 <link rel="icon" href="img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;display=swap"><link rel="stylesheet" href="styles.css"></head><body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="notice"><strong>Not medical advice.</strong> Hashimagic is a self-tracking and information tool. It does not diagnose or treat any condition and is not a substitute for your doctor, specialist or pharmacist.</div>
-<header><div class="wrap nav"><a class="brand" href="index.html"><img src="img/hashimagic-mark.png" alt="Hashimagic logo"><span class="wm"><span class="wm-h">Hash</span><span class="wm-i">i</span><span class="wm-m">magic</span></span></a>
-<button class="menu-btn" aria-label="Menu" onclick="document.querySelector('.links').classList.toggle('open')">Menu</button>
-<ul class="links"><li><a href="index.html">Home</a></li><li><a href="app.html">App</a></li><li><a href="features.html">Features</a></li><li><a href="updates.html">Updates</a></li><li><a href="about.html">About</a></li><li><a href="become-a-tester.html" class=on>Testers</a></li><li><a href="contact.html">Contact</a></li></ul></div></header>
-<main>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img src="img/hashimagic-mark.png" alt=""><span class="wm"><span class="wm-h">Hash</span><span class="wm-i">i</span><span class="wm-m">magic</span></span></a>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+<nav class="site-nav" aria-label="Main"><ul class="links" id="site-menu"><li><a href="index.html">Home</a></li><li><a href="app.html">App</a></li><li><a href="features.html">Features</a></li><li><a href="updates.html">Updates</a></li><li><a href="about.html">About</a></li><li><a href="become-a-tester.html" class="on" aria-current="page">Testers</a></li><li><a href="contact.html">Contact</a></li></ul></nav></div></header>
+<main id="main" tabindex="-1">
 <section class="page-hero"><div class="wrap" style="max-width:640px">
 <span class="pill">Testers</span>
 <h1>Become a <em>tester</em></h1>
@@ -35,28 +36,28 @@
   -->
   <div class="tester-field">
     <label for="tester-name">Name <span class="req">(required)</span></label>
-    <input id="tester-name" name="name" type="text" autocomplete="given-name" required maxlength="120" placeholder="Your first name">
-    <p class="field-error" id="err-name" hidden>Please enter your name.</p>
+    <input id="tester-name" name="name" type="text" autocomplete="given-name" required aria-describedby="err-name" maxlength="120" placeholder="Your first name">
+    <p class="field-error" id="err-name" role="alert" hidden>Please enter your name.</p>
   </div>
   <div class="tester-field">
     <label for="tester-email">Email address <span class="req">(required)</span></label>
-    <input id="tester-email" name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com">
-    <p class="field-error" id="err-email" hidden>Please enter a valid email address.</p>
+    <input id="tester-email" name="email" type="email" autocomplete="email" required aria-describedby="err-email" maxlength="200" placeholder="you@example.com">
+    <p class="field-error" id="err-email" role="alert" hidden>Please enter a valid email address.</p>
   </div>
   <div class="tester-field">
     <label for="tester-time">How much time could you give to testing? <span class="opt">(optional)</span></label>
-    <select id="tester-time" name="time">
+    <select id="tester-time" name="time" aria-describedby="time-hint">
       <option value="">Prefer not to say</option>
       <option value="About 10 minutes a day">About 10 minutes a day</option>
       <option value="A few hours a week">A few hours a week</option>
       <option value="Whenever I can">Whenever I can</option>
       <option value="Not sure yet">Not sure yet</option>
     </select>
-    <p class="field-hint">We suggest about 10 minutes a day for a few weeks.</p>
+    <p class="field-hint" id="time-hint">We suggest about 10 minutes a day for a few weeks.</p>
   </div>
   <p class="privacy-note">We&rsquo;ll only use your details to contact you about Hashimagic testing. We won&rsquo;t share them with anyone else.</p>
   <p class="mailto-note" id="mailto-note">When you tap Send, your email app will open with a message ready for <a href="mailto:Stephen@hashimagic.co.uk">Stephen@hashimagic.co.uk</a>. Please send it from there so we receive your sign up.</p>
-  <p class="field-error" id="err-form" hidden></p>
+  <p class="field-error" id="err-form" role="alert" hidden></p>
   <button type="submit" class="btn" id="tester-submit">Send sign up</button>
 </form>
 <div class="disclaimer" style="max-width:640px;margin-left:auto;margin-right:auto"><strong>Not medical advice.</strong> Hashimagic is a self-tracking and information tool. It does not diagnose or treat any condition and is not a substitute for your doctor, specialist or pharmacist.</div>
@@ -105,9 +106,11 @@
     var ok = true;
     var nameOk = (nameEl.value || '').trim().length > 0;
     show(errName, !nameOk);
+    nameEl.setAttribute('aria-invalid', nameOk ? 'false' : 'true');
     if (!nameOk) ok = false;
     var emailOk = isValidEmail(emailEl.value);
     show(errEmail, !emailOk);
+    emailEl.setAttribute('aria-invalid', emailOk ? 'false' : 'true');
     if (!emailOk) ok = false;
     return ok;
   }
@@ -123,6 +126,7 @@
     if (!validate()) {
       errForm.textContent = 'Please check the highlighted fields.';
       show(errForm, true);
+      ((nameEl.value || '').trim().length > 0 ? emailEl : nameEl).focus();
       return;
     }
 
@@ -151,4 +155,4 @@
   });
 })();
 </script>
-</body></html>
+<script src="site.js" defer></script></body></html>
